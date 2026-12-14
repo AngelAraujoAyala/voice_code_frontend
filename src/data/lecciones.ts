@@ -1,8 +1,16 @@
-import type { Leccion } from '../types/leccion';
+import type { Leccion, Nivel } from '../types/leccion';
+
+export const NIVELES: Nivel[] = [
+  { id: 'novato', etiqueta: 'Novato', habilitado: true },
+  { id: 'principiante', etiqueta: 'Principiante', habilitado: false },
+  { id: 'intermedio', etiqueta: 'Intermedio', habilitado: false },
+  { id: 'avanzado', etiqueta: 'Avanzado', habilitado: false },
+];
 
 export const lecciones: Leccion[] = [
   {
     id: 'variables',
+    nivel: 'novato',
     titulo: 'Variables',
     palabrasClave: ['variable', 'variables', 'guardar', 'valor', 'declarar'],
     voz: 'Una variable es un espacio en memoria con un nombre para guardar un valor. En C más más debes indicar el tipo de dato antes del nombre de la variable, por ejemplo un número entero o un texto.',
@@ -16,6 +24,7 @@ int main() {
   },
   {
     id: 'tipos-de-datos',
+    nivel: 'novato',
     titulo: 'Tipos de datos',
     palabrasClave: ['tipo', 'tipos', 'dato', 'datos', 'int', 'double', 'char', 'bool', 'string'],
     voz: 'Los tipos de datos definen qué clase de información puede guardar una variable. Los más comunes son enteros para números sin decimales, decimales de doble precisión, caracteres individuales, booleanos para verdadero o falso, y cadenas de texto.',
@@ -35,6 +44,7 @@ int main() {
   },
   {
     id: 'cout-cin',
+    nivel: 'novato',
     titulo: 'Entrada y salida (cout y cin)',
     palabrasClave: ['cout', 'cin', 'imprimir', 'mostrar', 'leer', 'entrada', 'salida', 'pantalla'],
     voz: 'Para mostrar mensajes en pantalla se usa salida estándar con dos signos menor que. Para leer lo que escribe el usuario desde el teclado se usa entrada estándar con dos signos mayor que.',
@@ -50,6 +60,7 @@ int main() {
   },
   {
     id: 'operadores',
+    nivel: 'novato',
     titulo: 'Operadores',
     palabrasClave: ['operador', 'operadores', 'suma', 'resta', 'multiplicacion', 'division', 'modulo', 'comparar'],
     voz: 'Los operadores permiten hacer cálculos y comparaciones. Tienes operadores aritméticos como suma, resta, multiplicación, división y módulo, además de operadores de comparación como igual, diferente, mayor o menor.',
@@ -66,6 +77,7 @@ int main() {
   },
   {
     id: 'condicional-if',
+    nivel: 'novato',
     titulo: 'Condicional if',
     palabrasClave: ['if', 'else', 'condicional', 'condicion', 'decision', 'si'],
     voz: 'La estructura condicional sirve para tomar decisiones. Si una condición es verdadera, se ejecuta un bloque de código. Opcionalmente puedes agregar un bloque alternativo para cuando la condición sea falsa.',
@@ -83,6 +95,7 @@ int main() {
   },
   {
     id: 'ciclos',
+    nivel: 'novato',
     titulo: 'Ciclos (for y while)',
     palabrasClave: ['ciclo', 'ciclos', 'bucle', 'bucles', 'for', 'while', 'repetir'],
     voz: 'Los ciclos permiten repetir un bloque de código varias veces. El ciclo for se usa cuando sabes cuántas veces quieres repetir algo, y el ciclo while cuando quieres repetir mientras se cumpla una condición.',
@@ -97,6 +110,7 @@ int main() {
   },
   {
     id: 'funciones',
+    nivel: 'novato',
     titulo: 'Funciones',
     palabrasClave: ['funcion', 'funciones', 'parametro', 'parametros', 'return', 'retornar'],
     voz: 'Una función es un bloque de código reutilizable que realiza una tarea específica. Puede recibir datos de entrada llamados parámetros y devolver un resultado al terminar.',

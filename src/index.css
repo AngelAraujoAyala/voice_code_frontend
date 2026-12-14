@@ -10,6 +10,8 @@
   --color-muted: #9aa5af;
   --color-faint: #7c8894;
   --color-signal: #f0b242;
+  --color-voz: #4ea3ff;
+  --color-voz-claro: #d7ebff;
 
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -42,6 +44,11 @@
     touch-action: manipulation;
   }
 
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
   pre,
   code,
   kbd,
@@ -60,43 +67,206 @@
   }
 }
 
-/* Halo del micrófono: solo existe mientras se escucha. */
-@keyframes halo {
-  from {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.5);
-  }
-}
-
-.halo-activo {
-  animation: halo 1.9s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
-}
-
-/* Onda de voz: barras que respiran mientras hay audio. */
-@keyframes onda {
+@keyframes voice-wave {
   0%,
   100% {
-    transform: scaleY(0.3);
+    transform: scaleY(0.45);
+    opacity: 0.65;
   }
   50% {
     transform: scaleY(1);
+    opacity: 1;
   }
 }
 
-.onda span {
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.voice-wave-bar {
   transform-origin: center;
+  animation: voice-wave 1.15s ease-in-out infinite;
 }
 
-.onda-activa span {
-  animation: onda 900ms ease-in-out infinite;
+.voice-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
 }
 
-.onda-habla span {
-  animation-duration: 1400ms;
+@media (prefers-reduced-motion: reduce) {
+  .voice-wave-bar,
+  .voice-pulse-ring {
+    animation: none;
+    transform: none;
+    opacity: 0.9;
+  }
+}
+
+/* Orbe de voz: núcleo azul con ondas que se difuminan al escuchar o hablar. */
+.orbe {
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+
+/* Anillo tenue permanente: da forma al orbe cuando está inactivo. */
+.orbe::after {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  border-radius: 9999px;
+  border: 1px solid rgb(34 211 238 / 0.25);
+}
+
+.orbe-halo {
+  position: absolute;
+  inset: 0;
+  width: 52%;
+  height: 52%;
+  margin: auto;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgb(34 211 238 / 0.45),
+    rgb(168 85 247 / 0.2) 55%,
+    transparent 72%
+  );
+  filter: blur(14px);
+  opacity: 0.65;
+  transition: opacity 350ms ease;
+}
+
+.orbe-activo .orbe-halo {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .group:hover .orbe:not(.orbe-activo) .orbe-halo {
+    opacity: 0.85;
+  }
+
+  .group:hover .orbe-nucleo {
+    box-shadow:
+      0 0 0 5px rgb(34 211 238 / 0.25),
+      0 0 22px rgb(34 211 238 / 0.55),
+      0 0 54px rgb(168 85 247 / 0.35);
+  }
+}
+
+.orbe-nucleo {
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  height: 38%;
+  margin: auto;
+  border-radius: 9999px;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 55%,
+      rgb(255 255 255 / 0.14) 100%
+    ),
+    conic-gradient(
+      from 195deg at 50% 50%,
+      #00d4ff 0deg,
+      #38bdf8 45deg,
+      #818cf8 105deg,
+      #c026d3 155deg,
+      #7c3aed 210deg,
+      #1d4ed8 265deg,
+      #0ea5e9 315deg,
+      #00d4ff 360deg
+    );
+  border: 1px solid rgb(125 211 252 / 0.45);
+  box-shadow:
+    0 0 0 5px rgb(34 211 238 / 0.16),
+    0 0 18px rgb(34 211 238 / 0.45),
+    0 0 42px rgb(78 163 255 / 0.25);
+}
+
+.orbe-anillo {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-voz) 70%, transparent);
+  box-shadow: 0 0 12px rgb(78 163 255 / 0.3);
+  opacity: 0;
+}
+
+.orbe-activo .orbe-anillo {
+  animation: orbe-onda 2.2s cubic-bezier(0.25, 0.5, 0.4, 1) infinite;
+}
+
+.orbe-anillo-2 {
+  animation-delay: -0.73s;
+}
+
+.orbe-anillo-3 {
+  animation-delay: -1.46s;
+}
+
+.orbe-habla .orbe-anillo {
+  animation-duration: 3.2s;
+}
+
+@keyframes orbe-onda {
+  0% {
+    transform: scale(0.38);
+    opacity: 0.85;
+  }
+  65% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes orbe-latido {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.orbe-activo .orbe-nucleo {
+  animation: orbe-latido 2.2s ease-in-out infinite;
+}
+
+.orbe-habla .orbe-nucleo {
+  animation-duration: 3.2s;
+}
+
+/* Bocadillo del micrófono: señala el mismo botón para detener la escucha. */
+.globo {
+  position: relative;
+}
+
+.globo::after {
+  content: '';
+  position: absolute;
+  top: -0.25rem;
+  right: 1rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: rotate(45deg);
+  background: var(--color-raised);
+  border-top: 1px solid var(--color-line-strong);
+  border-left: 1px solid var(--color-line-strong);
 }
 
 /* Única entrada de contenido: cuando cambia la lección. */
